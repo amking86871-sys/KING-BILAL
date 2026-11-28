@@ -23,15 +23,16 @@ export const BlogSection: React.FC = () => {
           {blogPosts.map((post) => (
             <div
               key={post.id}
-              className="bg-[#070D1F] rounded-2xl overflow-hidden border border-white/10 hover:border-blue-500/50 transition-all duration-300 group flex flex-col shadow-xl cursor-pointer"
+              className="bg-[#070D1F] hover:bg-[#09122c] rounded-2xl overflow-hidden border border-white/10 hover:border-blue-400 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 group flex flex-col hover:-translate-y-2 cursor-pointer"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-gray-900">
                 <img
                   src={post.image}
                   alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-blue-600/90 text-white text-xs font-semibold backdrop-blur-md">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070D1F] via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity"></div>
+                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-blue-600/90 group-hover:bg-blue-500 text-white text-xs font-semibold backdrop-blur-md group-hover:scale-105 transition-all duration-300 shadow-md">
                   {post.category}
                 </div>
               </div>
@@ -39,11 +40,11 @@ export const BlogSection: React.FC = () => {
               <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-4 text-xs text-gray-400">
-                    <span className="flex items-center gap-1.5">
+                    <span className="flex items-center gap-1.5 group-hover:text-blue-300 transition-colors">
                       <Calendar className="w-3.5 h-3.5 text-blue-400" />
                       {post.date}
                     </span>
-                    <span className="flex items-center gap-1.5">
+                    <span className="flex items-center gap-1.5 group-hover:text-blue-300 transition-colors">
                       <Clock className="w-3.5 h-3.5 text-blue-400" />
                       {post.readTime}
                     </span>
@@ -53,14 +54,14 @@ export const BlogSection: React.FC = () => {
                     {post.title}
                   </h3>
 
-                  <p className="text-gray-400 text-sm line-clamp-2 leading-relaxed">
+                  <p className="text-gray-400 group-hover:text-gray-300 text-sm line-clamp-2 leading-relaxed transition-colors">
                     {post.excerpt}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-blue-400 font-semibold text-sm">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-blue-400 group-hover:text-cyan-300 font-semibold text-sm transition-colors">
                   <span className="group-hover:underline">Read Article</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform duration-300" />
                 </div>
               </div>
             </div>

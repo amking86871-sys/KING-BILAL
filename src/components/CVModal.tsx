@@ -10,7 +10,7 @@ interface CVModalProps {
 export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose, onDownload }) => {
   if (!isOpen) return null;
 
-  const cvImagePath = '/public/assets/aistudio/AM_King_Digital_Marketing_CV_22a44890.png';
+  const cvImagePath = '/assets/cv-bilal.png';
 
   return (
     <div

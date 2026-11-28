@@ -39,37 +39,40 @@ export const FeaturedProjectsSection: React.FC<FeaturedProjectsSectionProps> = (
             <div
               key={project.id}
               onClick={() => onSelectProject(project)}
-              className="bg-[#070D1F] rounded-2xl overflow-hidden border border-white/10 hover:border-blue-500/50 transition-all duration-300 group cursor-pointer flex flex-col shadow-xl"
+              className="bg-[#070D1F] hover:bg-[#09122c] rounded-2xl overflow-hidden border border-white/10 hover:border-blue-400 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 group cursor-pointer flex flex-col hover:-translate-y-2"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-gray-900">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070D1F] via-transparent to-transparent opacity-60"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070D1F] via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
                 
-                <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md p-2 rounded-xl border border-white/10 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ExternalLink className="w-4 h-4 text-blue-400" />
+                <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md p-2.5 rounded-xl border border-white/10 text-white opacity-0 group-hover:opacity-100 group-hover:scale-110 group-hover:bg-blue-600 transition-all duration-300 shadow-lg">
+                  <ExternalLink className="w-4 h-4 text-white" />
                 </div>
               </div>
 
               <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
                 <div className="space-y-2">
-                  <span className="text-blue-400 font-mono text-xs font-semibold uppercase tracking-wider block">
+                  <span className="text-blue-400 font-mono text-xs font-semibold uppercase tracking-wider block group-hover:text-cyan-300 transition-colors">
                     {project.tags.slice(0, 3).join(' / ')}
                   </span>
                   <h3 className="text-white font-bold text-xl group-hover:text-blue-400 transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-gray-400 text-sm line-clamp-2 leading-relaxed">
+                  <p className="text-gray-400 group-hover:text-gray-300 text-sm line-clamp-2 leading-relaxed transition-colors">
                     {project.description}
                   </p>
                 </div>
 
                 <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
-                  <span className="font-medium text-emerald-400">Live Demo Available</span>
-                  <span className="text-blue-400 font-semibold group-hover:underline flex items-center gap-1">
+                  <span className="font-medium text-emerald-400 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover:animate-ping"></span>
+                    Live Demo
+                  </span>
+                  <span className="text-blue-400 font-semibold group-hover:text-cyan-300 group-hover:translate-x-1 flex items-center gap-1 transition-all duration-300">
                     Explore Details &rarr;
                   </span>
                 </div>

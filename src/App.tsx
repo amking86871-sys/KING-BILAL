@@ -39,7 +39,7 @@ export default function App() {
 
   const handleDownloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/public/assets/aistudio/AM_King_Digital_Marketing_CV_22a44890.png';
+    link.href = '/assets/cv-bilal.png';
     link.download = 'AM_King_Digital_Marketing_CV.png';
     document.body.appendChild(link);
     link.click();

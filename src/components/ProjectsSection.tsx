@@ -91,7 +91,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onSe
             {filteredProjects.map((project) => (
               <div
                 key={project.id}
-                className="bg-[#0A1128] rounded-2xl overflow-hidden border border-white/10 hover:border-blue-500/50 transition-all duration-300 group flex flex-col shadow-xl"
+                className="bg-[#0A1128] hover:bg-[#0c1635] rounded-2xl overflow-hidden border border-white/10 hover:border-blue-400 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 group flex flex-col hover:-translate-y-2"
               >
                 <div 
                   onClick={() => onSelectProject(project)}
@@ -100,16 +100,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onSe
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A1128] via-transparent to-transparent opacity-70"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A1128] via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity"></div>
                   
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-blue-400 text-xs font-semibold border border-white/10">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-blue-400 text-xs font-semibold border border-white/10 group-hover:border-blue-400/40 transition-colors">
                     {project.category}
                   </span>
 
-                  <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md p-2 rounded-xl border border-white/10 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ExternalLink className="w-4 h-4 text-blue-400" />
+                  <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md p-2.5 rounded-xl border border-white/10 text-white opacity-0 group-hover:opacity-100 group-hover:scale-110 group-hover:bg-blue-600 transition-all duration-300 shadow-lg">
+                    <ExternalLink className="w-4 h-4 text-white" />
                   </div>
                 </div>
 
@@ -117,11 +117,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onSe
                   <div className="space-y-3">
                     <h3 
                       onClick={() => onSelectProject(project)}
-                      className="text-white font-bold text-xl hover:text-blue-400 transition-colors cursor-pointer"
+                      className="text-white font-bold text-xl hover:text-blue-400 group-hover:translate-x-0.5 transition-all cursor-pointer"
                     >
                       {project.title}
                     </h3>
-                    <p className="text-gray-400 text-sm line-clamp-2 leading-relaxed">
+                    <p className="text-gray-400 group-hover:text-gray-300 text-sm line-clamp-2 leading-relaxed transition-colors">
                       {project.description}
                     </p>
 
@@ -130,7 +130,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onSe
                       {project.tags.map((tag, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-1 rounded-lg bg-white/5 text-gray-300 text-xs font-mono border border-white/5"
+                          className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-blue-500/15 hover:border-blue-400/30 hover:text-blue-300 text-gray-300 text-xs font-mono border border-white/5 transition-colors cursor-default"
                         >
                           {tag}
                         </span>
@@ -140,7 +140,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onSe
 
                   {/* Metrics preview */}
                   {project.metrics && project.metrics.length > 0 && (
-                    <div className="grid grid-cols-3 gap-2 py-3 px-3 rounded-xl bg-black/30 border border-white/5 text-center">
+                    <div className="grid grid-cols-3 gap-2 py-3 px-3 rounded-xl bg-black/30 group-hover:bg-black/50 border border-white/5 group-hover:border-blue-500/20 text-center transition-all">
                       {project.metrics.map((m, idx) => (
                         <div key={idx}>
                           <div className="text-blue-400 font-bold text-xs sm:text-sm">{m.value}</div>
@@ -154,7 +154,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onSe
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <button
                       onClick={() => onSelectProject(project)}
-                      className="text-white hover:text-blue-400 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="text-white hover:text-blue-400 font-semibold text-xs flex items-center gap-1.5 transition-all transform hover:translate-x-1 cursor-pointer"
                     >
                       <TrendingUp className="w-3.5 h-3.5 text-blue-400" />
                       View Case Study
@@ -164,7 +164,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onSe
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-colors"
+                        className="p-2 rounded-lg bg-white/5 hover:bg-white/15 hover:scale-110 text-gray-300 hover:text-white transition-all shadow-sm"
                         title="GitHub Repository"
                       >
                         <Github className="w-4 h-4" />
@@ -173,7 +173,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onSe
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 transition-colors"
+                        className="p-2 rounded-lg bg-blue-600/20 hover:bg-blue-600/40 hover:scale-110 text-blue-400 hover:text-cyan-300 transition-all shadow-sm"
                         title="Live Demo"
                       >
                         <ExternalLink className="w-4 h-4" />
